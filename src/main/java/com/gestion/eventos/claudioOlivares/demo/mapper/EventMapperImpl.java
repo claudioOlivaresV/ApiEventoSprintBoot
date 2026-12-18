@@ -21,6 +21,12 @@ public class EventMapperImpl implements IEventMapper {
 
         return dto;
     }
+
+    @Override
+    public void deleteById(Long id) {
+
+    }
+
     @Override
     public List<EventResponseDto> toEventResponseDtoList(List<Event> events) {
 

@@ -11,4 +11,5 @@ public interface IEventMapper {
     Event toEntity(EventRequestDto eventRequestDto);
     List<EventResponseDto> toEventResponseDtoList(List<Event> events);
     EventResponseDto toEventResponseDto(Event event);
+    void deleteById(Long id);
 }
