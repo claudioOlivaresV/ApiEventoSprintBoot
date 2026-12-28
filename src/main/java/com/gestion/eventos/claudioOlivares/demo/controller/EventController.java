@@ -9,6 +9,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.swing.text.html.parser.Entity;
@@ -23,11 +24,13 @@ public class EventController {
     private final IEventMapper eventMapper;
 
     @GetMapping()
+    @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
     public List<EventResponseDto> getAllEvents() {
         List<Event> events = eventService.findAll();
         return eventMapper.toEventResponseDtoList(events);
     }
     @PostMapping()
+    @PreAuthorize("hasAnyRole('ADMIN')")
     public ResponseEntity<EventResponseDto> createEvent(@Valid @RequestBody EventRequestDto requestDto) {
         Event event = eventMapper.toEntity(requestDto);
         Event savedEvent = eventService.save(event);
@@ -35,12 +38,14 @@ public class EventController {
         return new ResponseEntity<>(responseDto, HttpStatus.CREATED);
     }
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
     public ResponseEntity<EventResponseDto> getEventById(@PathVariable Long id) {
         Event event = eventService.findById(id);
         EventResponseDto responseDto = eventMapper.toEventResponseDto(event);
         return ResponseEntity.ok(responseDto);
     }
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN')")
     public ResponseEntity<EventResponseDto> updateEvent(
             @PathVariable Long id,
             @Valid @RequestBody EventRequestDto requestDto
@@ -55,6 +60,7 @@ public class EventController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN')")
     public ResponseEntity<Void> deleteEvent(@PathVariable Long id) {
         eventService.deleteById(id);
         return ResponseEntity.noContent().build();
